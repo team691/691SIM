@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>691SIM — Circuit Simulator</title>
     <link
       rel="icon"
@@ -16,13 +17,22 @@
     />
     <script>
       (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
         try {
           var stored = localStorage.getItem('691sim-theme');
-          var dark =
-            stored === 'dark' ||
-            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          if (stored === 'light' || stored === 'dark') {
+            if (meta) meta.content = stored;
+            document.documentElement.dataset.theme = stored;
+          } else {
+            if (meta) meta.content = 'light dark';
+            document.documentElement.dataset.theme = window.matchMedia(
+              '(prefers-color-scheme: dark)',
+            ).matches
+              ? 'dark'
+              : 'light';
+          }
         } catch (e) {
+          if (meta) meta.content = 'light dark';
           document.documentElement.dataset.theme = 'light';
         }
       })();

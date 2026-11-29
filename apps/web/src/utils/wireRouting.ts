@@ -537,7 +537,7 @@ function applyCorridorDeconfliction(routes: RoutedSegment[]): void {
 
   for (const [, ids] of usage) {
     if (ids.length <= 1) continue;
-    const sorted = [...ids].sort();
+    const sorted = ids.toSorted();
     sorted.forEach((id, index) => {
       const route = routes.find((r) => r.connectionId === id);
       if (!route || route.waypoints.length > 0) return;
@@ -784,7 +784,7 @@ export function resolveLabelPositions(
   const placed: Array<{ rect: Rect; x: number; y: number }> = [];
   const baseObstacles = normalizeObstacles(obstacles);
 
-  const sorted = [...labels].sort((a, b) => a.id.localeCompare(b.id));
+  const sorted = labels.toSorted((a, b) => a.id.localeCompare(b.id));
 
   for (const label of sorted) {
     const bounds = estimateLabelBounds(label.text, label.detail);
@@ -873,14 +873,14 @@ export function computeWireRoutes(
     bundles.set(key, group);
   }
 
-  const globalSorted = [...connections].sort((a, b) => a.id.localeCompare(b.id));
+  const globalSorted = connections.toSorted((a, b) => a.id.localeCompare(b.id));
   const globalIndex = new Map(globalSorted.map((c, i) => [c.id, i]));
   const globalCount = globalSorted.length;
 
   const routes: RoutedSegment[] = [];
 
   for (const group of bundles.values()) {
-    const sorted = [...group].sort((a, b) => a.id.localeCompare(b.id));
+    const sorted = group.toSorted((a, b) => a.id.localeCompare(b.id));
     const count = sorted.length;
 
     sorted.forEach((conn, index) => {

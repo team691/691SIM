@@ -1,7 +1,17 @@
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
 :root,
 [data-theme='light'] {
-  color-scheme: light;
-
   /* Brand / semantic */
   --ink: #0b2430;
   --ink-soft: #1a3d4d;
@@ -92,8 +102,6 @@
 }
 
 [data-theme='dark'] {
-  color-scheme: dark;
-
   --bg-app: #071820;
   --bg-panel: #0c2a36;
   --bg-header: #06141b;

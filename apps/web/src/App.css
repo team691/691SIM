@@ -692,11 +692,64 @@
   margin-left: var(--space-2xs);
 }
 
+/* ---- Modal dialogs ---- */
+dialog.app-dialog {
+  margin: auto;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  color: var(--text);
+  box-shadow: var(--shadow-hint);
+}
+
+dialog.app-dialog::backdrop {
+  background: rgba(7, 24, 32, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.app-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.app-dialog[open] {
+  display: block;
+}
+
+.app-dialog-form {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.app-dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.app-dialog-message {
+  margin: 0;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+.app-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  margin-top: var(--space-2xs);
+}
+
 /* ---- Canvas ---- */
 .canvas {
   position: relative;
   flex: 1;
   overflow: auto;
+  overscroll-behavior: contain;
   touch-action: none;
   cursor: grab;
   background:
