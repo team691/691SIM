@@ -137,6 +137,32 @@ export function usePanScroll({ canvasRef }: UsePanScrollOptions) {
     };
   }, []);
 
+  // Apply wheel deltas on both axes ourselves so trackpad diagonals aren't
+  // axis-locked by the UA. Avoids the volatile scroll-axis-lock feature.
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      let dx = e.deltaX;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) {
+        dx *= 16;
+        dy *= 16;
+      } else if (e.deltaMode === 2) {
+        dx *= el.clientWidth;
+        dy *= el.clientHeight;
+      }
+      el.scrollLeft += dx;
+      el.scrollTop += dy;
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [canvasRef]);
+
   const onPointerDown = useCallback(
     (e: PanPointerEvent) => {
       if (

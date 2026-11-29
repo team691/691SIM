@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import './App.css';
+import { AlertDialog } from './components/AlertDialog';
 import { WireLegend } from './components/WireLegend';
 import { Header } from './components/Header';
 import { DevicePalette } from './components/DevicePalette';
@@ -34,7 +35,12 @@ export default function App() {
   const [paletteCollapsed, setPaletteCollapsed] = useState(false);
   const [propertiesCollapsed, setPropertiesCollapsed] = useState(false);
   const [diagnosticsCollapsed, setDiagnosticsCollapsed] = useState(false);
+  const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const showAlert = (err: unknown) => {
+    setAlertMessage(err instanceof Error ? err.message : String(err));
+  };
 
   const handleOpenFile = () => fileInputRef.current?.click();
 
@@ -46,7 +52,7 @@ export default function App() {
       try {
         state.loadFromJson(String(reader.result));
       } catch (err) {
-        alert(err instanceof Error ? err.message : String(err));
+        showAlert(err);
       }
     };
     reader.readAsText(file);
@@ -64,7 +70,7 @@ export default function App() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert(err instanceof Error ? err.message : String(err));
+      showAlert(err);
     }
   };
 
@@ -84,6 +90,11 @@ export default function App() {
 
   return (
     <div className="app">
+      <AlertDialog
+        open={alertMessage != null}
+        message={alertMessage ?? ''}
+        onClose={() => setAlertMessage(null)}
+      />
       <input
         ref={fileInputRef}
         type="file"

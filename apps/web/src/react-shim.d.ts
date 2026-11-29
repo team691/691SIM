@@ -27,6 +27,7 @@ declare module 'react' {
     effect: () => void | (() => void),
     deps?: readonly unknown[],
   ): void;
+  export function useId(): string;
 
   export const StrictMode: (props: { children?: ReactNode }) => ReactElement | null;
 }

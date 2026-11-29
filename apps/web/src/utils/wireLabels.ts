@@ -100,7 +100,7 @@ export function buildCanLabelCarriers(
     );
     if (componentConns.length === 0) continue;
 
-    const canonical = [...componentConns].sort((a, b) => a.id.localeCompare(b.id))[0]!;
+    const canonical = componentConns.toSorted((a, b) => a.id.localeCompare(b.id))[0]!;
     carriers.add(canonical.id);
   }
 
