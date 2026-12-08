@@ -24,7 +24,7 @@ export const PORT_TYPE_NAMES: Record<PortType, string> = {
 export const CATEGORY_NAMES: Record<DeviceCategory, string> = {
   [DeviceCategory.POWER]: 'Power',
   [DeviceCategory.CONTROLLER]: 'Controller',
-  [DeviceCategory.MOTOR_CONTROLLER]: 'Motor Controller',
+  [DeviceCategory.MOTOR_CONTROLLER]: 'Motor controller',
   [DeviceCategory.SENSOR]: 'Sensor',
   [DeviceCategory.VISION]: 'Vision',
   [DeviceCategory.NETWORK]: 'Network',
@@ -58,19 +58,19 @@ export function portTypeColor(type: PortType): string {
 export function categoryColor(category: DeviceCategory): string {
   switch (category) {
     case DeviceCategory.POWER:
-      return '#f1bf98';
+      return '#b86a12';
     case DeviceCategory.CONTROLLER:
-      return '#08415c';
+      return '#0b5f6c';
     case DeviceCategory.MOTOR_CONTROLLER:
-      return '#cc2936';
+      return '#c93c3c';
     case DeviceCategory.SENSOR:
-      return '#0d5a3a';
+      return '#1a6b4f';
     case DeviceCategory.VISION:
-      return '#6b818c';
+      return '#5d7380';
     case DeviceCategory.NETWORK:
-      return '#08415c';
+      return '#0b5f6c';
     default:
-      return '#94a3b8';
+      return '#5d7380';
   }
 }
 

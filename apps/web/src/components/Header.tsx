@@ -1,4 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  FiAlertTriangle,
+  FiCheckCircle,
+  FiCpu,
+  FiFilePlus,
+  FiFolder,
+  FiGithub,
+  FiMoon,
+  FiSave,
+  FiShield,
+  FiSun,
+} from 'react-icons/fi';
 import type { RobotModelState } from '../hooks/useRobotModel';
 import type { Theme } from '../hooks/useTheme';
 
@@ -12,27 +24,7 @@ interface HeaderProps {
   onVerify: () => void;
 }
 
-function ThemeIcon({ theme }: { theme: Theme }) {
-  if (theme === 'light') {
-    return (
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M6 1.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 6 1.5Zm0 10.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 6 12Zm5.78-8.28a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 1 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0ZM3.98 9.48a.75.75 0 0 1 0 1.06l-.7.7A.75.75 0 1 1 2.22 10.18l.7-.7a.75.75 0 0 1 1.06 0ZM13.5 7.25a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1 0-1.5h1ZM3.5 7.25a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1 0-1.5h1Zm8.28 3.53a.75.75 0 0 1 1.06 0l.7.7a.75.75 0 1 1-1.06 1.06l-.7-.7a.75.75 0 0 1 0-1.06ZM3.98 3.22a.75.75 0 0 1 1.06 0l.7.7A.75.75 0 1 1 4.68 5l-.7-.7a.75.75 0 0 1 0-1.06ZM8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
-          transform="translate(1 0)"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M6.05 1.1a.75.75 0 0 1 .84.16A6.5 6.5 0 1 0 13.9 9.7a.75.75 0 0 1 1.07.9A8 8 0 1 1 5.2 1.03a.75.75 0 0 1 .85.07Z"
-      />
-    </svg>
-  );
-}
+const ICON = 14;
 
 export function Header({
   state,
@@ -46,6 +38,7 @@ export function Header({
   const { model, allDiagnostics, isVerifying } = state;
   const errorCount = allDiagnostics.filter((d: any) => d.severity === 2).length;
   const warningCount = allDiagnostics.filter((d: any) => d.severity === 1).length;
+  const switchingToDark = theme === 'light';
 
   return (
     <header className="app-header">
@@ -55,7 +48,7 @@ export function Header({
         </div>
         <div className="app-brand-text">
           <h1>691SIM</h1>
-          <span>Circuit Simulator</span>
+          <span>Circuit simulator</span>
         </div>
       </div>
 
@@ -64,27 +57,35 @@ export function Header({
           type="button"
           className="btn btn-theme"
           onClick={onToggleTheme}
-          title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          title={switchingToDark ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-label={switchingToDark ? 'Switch to dark mode' : 'Switch to light mode'}
         >
-          <ThemeIcon theme={theme === 'light' ? 'dark' : 'light'} />
-          <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+          {switchingToDark ? (
+            <FiMoon size={ICON} aria-hidden="true" />
+          ) : (
+            <FiSun size={ICON} aria-hidden="true" />
+          )}
+          <span>{switchingToDark ? 'Dark' : 'Light'}</span>
         </button>
-        <button type="button" className="btn" onClick={() => state.newProject()}>
-          New
+        <button type="button" className="btn btn-with-icon" onClick={() => state.newProject()}>
+          <FiFilePlus size={ICON} aria-hidden="true" />
+          <span>New</span>
         </button>
-        <button type="button" className="btn" onClick={onOpenFile}>
-          Open
+        <button type="button" className="btn btn-with-icon" onClick={onOpenFile}>
+          <FiFolder size={ICON} aria-hidden="true" />
+          <span>Open</span>
         </button>
-        <button type="button" className="btn" onClick={onSaveFile}>
-          Save
+        <button type="button" className="btn btn-with-icon" onClick={onSaveFile}>
+          <FiSave size={ICON} aria-hidden="true" />
+          <span>Save</span>
         </button>
-        <button type="button" className="btn" onClick={onLoadSample}>
-          Sample
+        <button type="button" className="btn btn-with-icon" onClick={onLoadSample}>
+          <FiCpu size={ICON} aria-hidden="true" />
+          <span>Sample</span>
         </button>
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-primary btn-with-icon"
           onClick={onVerify}
           disabled={isVerifying}
         >
@@ -94,19 +95,37 @@ export function Header({
               Verifying
             </span>
           ) : (
-            'Verify'
+            <>
+              <FiShield size={ICON} aria-hidden="true" />
+              <span>Verify</span>
+            </>
           )}
         </button>
       </div>
 
       <div className="toolbar toolbar-status">
         <span className="badge badge-ok badge-project">{model.name}</span>
-        {errorCount > 0 && <span className="badge badge-error">{errorCount} errors</span>}
-        {warningCount > 0 && <span className="badge badge-warning">{warningCount} warnings</span>}
+        {errorCount > 0 && (
+          <span className="badge badge-error badge-with-icon">
+            <FiAlertTriangle size={12} aria-hidden="true" />
+            {errorCount} errors
+          </span>
+        )}
+        {warningCount > 0 && (
+          <span className="badge badge-warning badge-with-icon">
+            <FiAlertTriangle size={12} aria-hidden="true" />
+            {warningCount} warnings
+          </span>
+        )}
         {errorCount === 0 &&
           warningCount === 0 &&
           allDiagnostics.length === 0 &&
-          !isVerifying && <span className="badge badge-ok">Clear</span>}
+          !isVerifying && (
+            <span className="badge badge-ok badge-with-icon">
+              <FiCheckCircle size={12} aria-hidden="true" />
+              Clear
+            </span>
+          )}
       </div>
 
       <a
@@ -115,7 +134,8 @@ export function Header({
         target="_blank"
         rel="noopener noreferrer"
       >
-        GitHub
+        <FiGithub size={ICON} aria-hidden="true" />
+        <span>GitHub</span>
       </a>
     </header>
   );

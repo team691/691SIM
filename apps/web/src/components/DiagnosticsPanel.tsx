@@ -1,4 +1,5 @@
 import { Severity, type Diagnostic } from '@691sim/core';
+import { FiActivity, FiAlertTriangle, FiCheckCircle, FiChevronDown, FiChevronRight } from 'react-icons/fi';
 import type { RobotModelState } from '../hooks/useRobotModel';
 import { SEVERITY_NAMES } from '../utils/labels';
 import { LoadingPulse, LoadingSkeleton } from './LoadingSkeleton';
@@ -37,19 +38,33 @@ export function DiagnosticsPanel({ state, collapsed, onToggle }: DiagnosticsPane
   }));
 
   const statusBadge = isVerifying ? (
-    <span className="badge badge-info">Running…</span>
+    <span className="badge badge-info badge-with-icon">
+      <FiActivity size={12} aria-hidden="true" />
+      Running…
+    </span>
   ) : hasErrors ? (
-    <span className="badge badge-error">Failed</span>
+    <span className="badge badge-error badge-with-icon">
+      <FiAlertTriangle size={12} aria-hidden="true" />
+      Failed
+    </span>
   ) : diagnostics.length > 0 ? (
-    <span className="badge badge-warning">Warnings</span>
+    <span className="badge badge-warning badge-with-icon">
+      <FiAlertTriangle size={12} aria-hidden="true" />
+      Warnings
+    </span>
   ) : (
-    <span className="badge badge-ok">OK</span>
+    <span className="badge badge-ok badge-with-icon">
+      <FiCheckCircle size={12} aria-hidden="true" />
+      OK
+    </span>
   );
 
   return (
     <section className={`app-bottom diagnostics-panel ${collapsed ? 'collapsed' : ''}`}>
       <button type="button" className="panel-header diagnostics-header collapsible-header" onClick={onToggle}>
-        <span className="collapse-chevron">{collapsed ? '▸' : '▾'}</span>
+        <span className="collapse-chevron" aria-hidden="true">
+          {collapsed ? <FiChevronRight size={14} /> : <FiChevronDown size={14} />}
+        </span>
         <span>Diagnostics</span>
         <span className="diagnostics-status">{statusBadge}</span>
       </button>
@@ -71,7 +86,7 @@ export function DiagnosticsPanel({ state, collapsed, onToggle }: DiagnosticsPane
           <div className="panel-content diagnostics-content">
             {isVerifying ? null : diagnostics.length === 0 ? (
               <div className="empty-state diagnostics-empty">
-                Click Verify to run checks on your robot wiring.
+                Run Verify to check robot wiring
               </div>
             ) : (
               grouped.map(

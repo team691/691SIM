@@ -29,7 +29,7 @@ export function DevicePalette({ state }: DevicePaletteProps) {
   return (
     <div className="palette-scroll">
       {byCategory.map(({ category, devices: groupDevices }) => (
-        <div key={category} style={{ marginBottom: '1rem' }}>
+        <div key={category} className="palette-group">
           <div
             className="palette-category"
             style={{ color: categoryColor(category) }}

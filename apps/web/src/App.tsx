@@ -1,4 +1,12 @@
 import { useRef, useState, type ChangeEvent } from 'react';
+import {
+  FiActivity,
+  FiBox,
+  FiClock,
+  FiCode,
+  FiEdit3,
+  FiShare2,
+} from 'react-icons/fi';
 import './App.css';
 import { AlertDialog } from './components/AlertDialog';
 import { WireLegend } from './components/WireLegend';
@@ -27,6 +35,15 @@ const TAB_HINTS: Record<Tab, string> = {
   json: 'Import, export, or hand-edit the project JSON file.',
   graph: 'See power, CAN, network reachability, and load estimations.',
 };
+
+const TABS = [
+  ['editor', 'Editor', FiEdit3],
+  ['simulation', 'Simulation', FiActivity],
+  ['timeline', 'Timeline', FiClock],
+  ['registry', 'Registry', FiBox],
+  ['json', 'JSON', FiCode],
+  ['graph', 'Graph', FiShare2],
+] as const;
 
 export default function App() {
   const state = useRobotModel(createHealthyModel());
@@ -113,31 +130,27 @@ export default function App() {
         onVerify={handleVerify}
       />
 
-      <div className="tabs">
-        {(
-          [
-            ['editor', 'Editor'],
-            ['simulation', 'Simulation'],
-            ['timeline', 'Timeline'],
-            ['registry', 'Registry'],
-            ['json', 'JSON'],
-            ['graph', 'Graph'],
-          ] as const
-        ).map(([id, label]) => (
+      <div className="tabs" role="tablist" aria-label="Workspace views">
+        {TABS.map(([id, label, Icon]) => (
           <button
             key={id}
             type="button"
+            role="tab"
+            id={`tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls={`panel-${id}`}
             className={`tab ${tab === id ? 'active' : ''}`}
             onClick={() => setTab(id)}
             title={TAB_HINTS[id]}
           >
-            {label}
+            <Icon size={14} aria-hidden="true" />
+            <span>{label}</span>
           </button>
         ))}
       </div>
 
       {tab === 'editor' && (
-        <div className="editor-layout">
+        <div className="editor-layout" role="tabpanel" id="panel-editor" aria-labelledby="tab-editor">
           {state.simulation?.voltage.brownoutRisk && (
             <div className="sim-alert sim-alert-danger sim-banner" role="alert">
               RoboRIO brownout risk — system sags to{' '}
@@ -150,7 +163,7 @@ export default function App() {
           />
           <div className={bodyClass}>
             <CollapsiblePanel
-              title="Device Palette"
+              title="Device palette"
               collapsed={paletteCollapsed}
               onToggle={() => setPaletteCollapsed((v) => !v)}
               side="left"
@@ -176,31 +189,31 @@ export default function App() {
       )}
 
       {tab === 'simulation' && (
-        <div className="tab-panel">
+        <div className="tab-panel" role="tabpanel" id="panel-simulation" aria-labelledby="tab-simulation">
           <SimulationPanel state={state} />
         </div>
       )}
 
       {tab === 'timeline' && (
-        <div className="tab-panel">
+        <div className="tab-panel" role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline">
           <TimelinePanel state={state} />
         </div>
       )}
 
       {tab === 'registry' && (
-        <div className="tab-panel">
+        <div className="tab-panel" role="tabpanel" id="panel-registry" aria-labelledby="tab-registry">
           <RegistryExplorer state={state} />
         </div>
       )}
 
       {tab === 'json' && (
-        <div className="tab-panel">
+        <div className="tab-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json">
           <JsonPanel state={state} />
         </div>
       )}
 
       {tab === 'graph' && (
-        <div className="tab-panel">
+        <div className="tab-panel" role="tabpanel" id="panel-graph" aria-labelledby="tab-graph">
           <GraphPanel state={state} />
         </div>
       )}

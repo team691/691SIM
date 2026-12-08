@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { FiChevronDown, FiChevronRight } from 'react-icons/fi';
 
 interface CollapsiblePanelProps {
   title: string;
@@ -24,7 +25,9 @@ export function CollapsiblePanel({
       className={`panel collapsible-panel collapsible-${side} ${collapsed ? 'collapsed' : ''} ${className}`}
     >
       <button type="button" className="panel-header collapsible-header" onClick={onToggle}>
-        <span className="collapse-chevron">{collapsed ? '▸' : '▾'}</span>
+        <span className="collapse-chevron" aria-hidden="true">
+          {collapsed ? <FiChevronRight size={14} /> : <FiChevronDown size={14} />}
+        </span>
         <span>{title}</span>
         {badge && <span className="collapsible-badge">{badge}</span>}
       </button>
