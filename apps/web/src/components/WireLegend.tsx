@@ -1,4 +1,5 @@
 import { PortType } from '@691sim/core';
+import { FiTag } from 'react-icons/fi';
 import { wireVisualForPortType } from '../utils/wireStyles';
 
 const LEGEND_TYPES = [
@@ -43,6 +44,7 @@ export function WireLegend({ showWireLabels, onToggleLabels }: WireLegendProps) 
         onClick={onToggleLabels}
         title="Toggle wire labels (KiCad-style net names on CAN)"
       >
+        <FiTag size={12} aria-hidden="true" />
         {showWireLabels ? 'Labels on' : 'Labels off'}
       </button>
     </div>

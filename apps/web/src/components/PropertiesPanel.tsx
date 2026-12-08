@@ -86,7 +86,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
     return (
       <div className="properties-scroll">
         <div className="field">
-          <label>Wire Kind</label>
+          <label>Wire kind</label>
           <input value={PORT_TYPE_NAMES[portType]} readOnly />
         </div>
         <div className="field">
@@ -109,7 +109,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
         </div>
 
         <div className="field">
-          <label>Wire Label</label>
+          <label>Wire label</label>
           <input
             value={customLabel}
             placeholder={autoLabel}
@@ -138,7 +138,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
         </div>
 
         <div className="field">
-          <label>Wire Color</label>
+          <label>Wire color</label>
           <select
             value={wireColor || 'default'}
             onChange={(e: { target: { value: string } }) =>
@@ -160,7 +160,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
 
         {fuseInfo.show && (
           <div className="field">
-            <label>PDH Fuse Rating</label>
+            <label>PDH fuse rating</label>
             <select
               value={fuseAmps}
               onChange={(e: { target: { value: string } }) =>
@@ -191,7 +191,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
         {isPowerWire && (
           <>
             <div className="field">
-              <label>Wire Gauge (AWG)</label>
+              <label>Wire gauge (AWG)</label>
               <select
                 value={currentGauge}
                 onChange={(e: { target: { value: string } }) =>
@@ -208,7 +208,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
               </select>
             </div>
             <div className="field">
-              <label>Wire Length (inches)</label>
+              <label>Wire length (inches)</label>
               <input
                 type="number"
                 min="1"
@@ -222,7 +222,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
             </div>
             {wireSim && (
               <div className="field">
-                <label>Wire Analysis ({simulation?.mode})</label>
+                <label>Wire analysis ({simulation?.mode})</label>
                 <ul className="info-list">
                   <li>Current: {wireSim.currentAmps.toFixed(1)} A</li>
                   <li>Ampacity: {wireSim.maxAmps} A</li>
@@ -265,10 +265,10 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
     return (
       <div className="properties-scroll">
         <div className="empty-state">
-          Select a device or connection on the canvas to edit its properties.
+          Select a device or connection on the canvas to edit its properties
         </div>
-        <div className="field" style={{ marginTop: '1.5rem' }}>
-          <label>Project Name</label>
+        <div className="field field-spaced">
+          <label>Project name</label>
           <input
             value={model.name}
             onChange={(e: { target: { value: string } }) =>
@@ -281,7 +281,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
           <input value={model.id} readOnly />
         </div>
         <div className="field">
-          <label>Schema Version</label>
+          <label>Schema version</label>
           <input value={model.schemaVersion} readOnly />
         </div>
         <div className="status-bar" style={{ flexDirection: 'column', gap: '0.25rem' }}>
@@ -318,7 +318,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
         />
       </div>
       <div className="field">
-        <label>Device Type</label>
+        <label>Device type</label>
         <input value={selectedDefinition.displayName} readOnly />
       </div>
       <div className="field">
@@ -328,7 +328,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
 
       {selectedDefinition.type === 'MainBreaker' && (
         <div className="field">
-          <label>Breaker State</label>
+          <label>Breaker state</label>
           <select
             value={breakerClosed ? 'closed' : 'open'}
             onChange={(e: { target: { value: string } }) =>
@@ -390,7 +390,7 @@ export function PropertiesPanel({ state }: PropertiesPanelProps) {
       )}
 
       <div className="field">
-        <label>All Ports ({selectedDefinition.ports.filter((p) => p.type !== PortType.GROUND).length})</label>
+        <label>All ports ({selectedDefinition.ports.filter((p) => p.type !== PortType.GROUND).length})</label>
         <div className="port-picker">
           {selectedDefinition.ports
             .filter((port: Port) => port.type !== PortType.GROUND)

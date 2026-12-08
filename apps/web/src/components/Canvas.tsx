@@ -859,7 +859,7 @@ export function Canvas({ state }: CanvasProps) {
       )}
       {model.devices.length === 0 && (
         <div className="canvas-empty">
-          Add devices from the palette or load the sample robot to get started.
+          Add devices from the palette, or load Sample to start from a wired robot
         </div>
       )}
     </main>

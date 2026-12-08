@@ -47,7 +47,7 @@
   --danger: var(--coral);
   --warning: var(--amber);
 
-  --surface-card: linear-gradient(165deg, #ffffff 0%, #f4f8fa 100%);
+  --surface-card: #ffffff;
   --surface-danger-soft: #fceeee;
   --surface-danger-border: #e8b0b0;
   --surface-warning-soft: #faf0e4;
@@ -71,8 +71,8 @@
   --shadow-compatible: 0 0 0 2px rgba(193, 122, 69, 0.45);
   --canvas-grid-line: rgba(93, 115, 128, 0.14);
   --canvas-grid-dot: rgba(93, 115, 128, 0.2);
-  --canvas-wash: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 255, 255, 0.55), transparent 70%);
-  --wire-glow: rgba(18, 122, 138, 0.35);
+  --canvas-wash: transparent;
+  --wire-glow: rgba(18, 122, 138, 0.22);
   --skeleton-mid: #ffffff;
   --btn-primary-hover: #d08a55;
   --btn-danger-hover: #f5d4d4;
@@ -119,7 +119,7 @@
   --danger: #f0717c;
   --warning: #e0a45a;
 
-  --surface-card: linear-gradient(165deg, #123948 0%, #0c2a36 100%);
+  --surface-card: #0c2a36;
   --surface-danger-soft: #3a1a20;
   --surface-danger-border: #6e3038;
   --surface-warning-soft: #3a2c18;
@@ -143,8 +143,8 @@
   --shadow-compatible: 0 0 0 2px rgba(224, 164, 90, 0.4);
   --canvas-grid-line: rgba(143, 163, 174, 0.12);
   --canvas-grid-dot: rgba(143, 163, 174, 0.22);
-  --canvas-wash: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(18, 122, 138, 0.08), transparent 70%);
-  --wire-glow: rgba(61, 184, 199, 0.45);
+  --canvas-wash: transparent;
+  --wire-glow: rgba(61, 184, 199, 0.28);
   --skeleton-mid: #144556;
   --btn-primary-hover: #d08a55;
   --btn-danger-hover: #5c2830;
@@ -171,13 +171,12 @@ body {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text);
-  background:
-    linear-gradient(180deg, rgba(18, 122, 138, 0.04), transparent 28%),
-    var(--bg-app);
+  background: var(--bg-app);
   -webkit-font-smoothing: antialiased;
   transition:
     background-color var(--duration-med) var(--ease-out),
     color var(--duration-med) var(--ease-out);
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
@@ -190,7 +189,7 @@ h3,
 .diagnostic-group-title {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 button,
@@ -243,16 +242,6 @@ textarea {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes bar-pulse {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1;
   }
 }
 
